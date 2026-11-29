@@ -8,4 +8,5 @@ class MainPageLocators:
     COOKIE_BUTTON = By.XPATH, "//button[@id='home-cookie-accept-button']"
     SHUTTLE_LOGO = By.XPATH, "//a[@data-testid='header-logo-link']"
     HOLONET_LOGO = By.XPATH, "//a[@data-testid='header-holonet-link']"
+    HOME_TITLE = By.XPATH, "//h1[@data-testid='home-title']"
 
