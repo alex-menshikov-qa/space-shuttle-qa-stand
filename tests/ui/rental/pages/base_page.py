@@ -1,7 +1,6 @@
 import pytest
 from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.common.exceptions import TimeoutException
 
 
 class BasePage:
@@ -34,11 +33,10 @@ class BasePage:
         return element.text
 
     def wait_for_element_visible(self, locator, timeout=10):
-        try:
-            return WebDriverWait(self.driver, timeout).until(EC.visibility_of_element_located(locator))
-        except TimeoutException:
-            print(f"Element with {locator} not visible after {timeout} seconds.")
-            return None
+        return WebDriverWait(self.driver, timeout).until(
+            EC.visibility_of_element_located(locator),
+            message=f"Element with {locator} not visible after {timeout} seconds."
+        )
 
     @staticmethod
     def locator_formatting(locator, num):
