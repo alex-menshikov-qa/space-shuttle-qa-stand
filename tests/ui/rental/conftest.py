@@ -22,7 +22,7 @@ def driver():
         firefox_options = webdriver.FirefoxOptions()
         firefox_options.add_argument('--headless')
         firefox = webdriver.Firefox(options=firefox_options)
-        firefox.maximize_window()
+        firefox.set_window_size(1920, 1080)
         firefox.get(Links.URL)
     yield firefox
     with allure.step("Close driver"):

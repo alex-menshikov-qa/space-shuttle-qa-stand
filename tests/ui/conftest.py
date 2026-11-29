@@ -1,9 +1,8 @@
 import os
-from urllib.error import URLError
-from urllib.request import urlopen
 
 import allure
 import pytest
+import requests
 from selenium import webdriver
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
@@ -12,22 +11,20 @@ from add.config import Config
 from add.locators import ButtonsLocators
 
 
-def is_base_url_available(url):
+@pytest.fixture(scope="session", autouse=True)
+def stand_is_up():
     try:
-        with urlopen(url, timeout=5):
-            return True
-    except URLError:
-        return False
+        requests.get(f"{Config.URL}/health", timeout=5).raise_for_status()
+    except requests.RequestException:
+        pytest.skip(f"Stand is not available: {Config.URL}")
 
 
 @pytest.fixture
 def driver():
-    if not is_base_url_available(Config.URL):
-        pytest.skip(f"Base URL is not available: {Config.URL}")
-
     options = webdriver.ChromeOptions()
     if os.getenv("CI"):
         options.add_argument("--headless=new")
+    options.add_argument("--window-size=1920,1080")
     chrome = webdriver.Chrome(options=options)
     chrome.get(Config.URL)
     yield chrome
