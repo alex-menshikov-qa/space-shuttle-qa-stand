@@ -1,3 +1,4 @@
+import allure
 import pytest
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
@@ -10,9 +11,11 @@ pytestmark = pytest.mark.ui
 
 
 class TestRegistration:
+    @allure.title("Registration page opens at /register")
     def test_sign_up_page(self, driver, register_page):
         assert driver.current_url == f"{Config.URL}/register", 'Url is wrong'
 
+    @allure.title("Successful registration leads to the sign-in form")
     def test_sign_up(self, driver, register_page):
         name_data, email_data, password_data = get_sign_up_data()
 
@@ -29,6 +32,7 @@ class TestRegistration:
 
         assert enter_button.is_displayed()
 
+    @allure.title("Registration fails with an empty name")
     def test_name_field_empty(self, driver, register_page):
 
         current_url = driver.current_url
@@ -49,6 +53,7 @@ class TestRegistration:
         assert driver.current_url == current_url
         assert name_error.text == "Name is required"
 
+    @allure.title("Registration fails with an email without @ and dot")
     def test_email_field_wrong_format(self, driver, register_page):
 
         current_url = driver.current_url
@@ -69,6 +74,7 @@ class TestRegistration:
         assert driver.current_url == current_url
         assert email_error.text == "Invalid email"
 
+    @allure.title("Registration fails with a 3-character password")
     def test_password_field_3_letters(self, driver, register_page):
         current_url = driver.current_url
 
@@ -88,6 +94,7 @@ class TestRegistration:
         assert driver.current_url == current_url
         assert password_error.text == "Invalid password"
 
+    @allure.title("Registration fails with an empty password")
     def test_password_field_empty(self, driver, register_page):
         current_url = driver.current_url
 

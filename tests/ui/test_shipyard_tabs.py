@@ -1,3 +1,4 @@
+import allure
 import pytest
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
@@ -19,6 +20,7 @@ def section_is_at_top(driver, section_locator):
 
 
 class TestShipyardTabs:
+    @allure.title("Hulls tab is active and the catalog starts at Hulls")
     def test_hulls_tab_active_by_default(self, driver):
         driver.get(Config.SHIPYARD_URL)
         hulls_tab_selected = WebDriverWait(driver, 3).until(
@@ -27,6 +29,7 @@ class TestShipyardTabs:
         assert hulls_tab_selected.is_displayed()
         assert section_is_at_top(driver, ShipyardPageLocators.HULLS_BLOCK), "The catalog should start at the Hulls section"
 
+    @allure.title("Engines tab scrolls the catalog to the Engines section")
     def test_engines_tab_chosen(self, driver):
         driver.get(Config.SHIPYARD_URL)
         driver.find_element(*ShipyardPageLocators.ENGINES_TAB).click()
@@ -38,6 +41,7 @@ class TestShipyardTabs:
 
         assert engines_tab_selected.is_displayed()
 
+    @allure.title("Modules tab scrolls the catalog to the Modules section")
     def test_modules_tab_chosen(self, driver):
         driver.get(Config.SHIPYARD_URL)
         driver.find_element(*ShipyardPageLocators.MODULES_TAB).click()

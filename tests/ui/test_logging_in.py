@@ -1,3 +1,4 @@
+import allure
 import pytest
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
@@ -25,6 +26,7 @@ def log_in(driver, email, password):
 
 
 class TestLoggingIn:
+    @allure.title("Sign in from the shipyard's sign-in button")
     def test_enter_account_button(self, driver, credentials):
         email, password = credentials
         driver.get(Config.SHIPYARD_URL)
@@ -34,6 +36,7 @@ class TestLoggingIn:
 
         assert make_order_button.is_displayed()
 
+    @allure.title("Sign in from the Account link in the header")
     def test_personal_account_button(self, driver, credentials):
         email, password = credentials
         driver.get(Config.SHIPYARD_URL)
@@ -43,6 +46,7 @@ class TestLoggingIn:
 
         assert make_order_button.is_displayed()
 
+    @allure.title("Sign in from the link on the registration form")
     def test_registration_form_button(self, driver, credentials):
         email, password = credentials
         driver.get(Config.SHIPYARD_URL)
@@ -54,6 +58,7 @@ class TestLoggingIn:
 
         assert make_order_button.is_displayed()
 
+    @allure.title("Sign in from the link on the password recovery form")
     def test_password_restore_form_button(self, driver, credentials):
         email, password = credentials
         driver.get(Config.SHIPYARD_URL)

@@ -1,3 +1,4 @@
+import allure
 import pytest
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
@@ -9,6 +10,7 @@ pytestmark = pytest.mark.ui
 
 
 class TestEnteringAccountPage:
+    @allure.title("Account link opens the account page for a signed-in user")
     def test_enter_account_button(self, driver, credentials):
         email, password = credentials
         driver.get(Config.URL)

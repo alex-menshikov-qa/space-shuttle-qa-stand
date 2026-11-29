@@ -1,3 +1,4 @@
+import allure
 import pytest
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
@@ -9,6 +10,7 @@ pytestmark = pytest.mark.ui
 
 
 class TestAccountToShipyardSwitching:
+    @allure.title("Shipyard link in the header opens the shipyard from the sign-in page")
     def test_account_shipyard_button_click(self, driver):
         driver.get(Config.SHIPYARD_URL)
         driver.find_element(*ButtonsLocators.ENTER_ACCOUNT_BUTTON).click()
@@ -22,6 +24,7 @@ class TestAccountToShipyardSwitching:
 
         assert shipyard_title.is_displayed()
 
+    @allure.title("Logo in the header opens the home page from the sign-in page")
     def test_account_logo_click(self, driver):
         driver.get(Config.SHIPYARD_URL)
         driver.find_element(*ButtonsLocators.ENTER_ACCOUNT_BUTTON).click()
