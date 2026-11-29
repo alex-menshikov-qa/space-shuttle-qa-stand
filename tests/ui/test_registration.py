@@ -43,10 +43,11 @@ class TestRegistration:
 
         driver.find_element(*ButtonsLocators.REGISTER_BUTTON).click()
 
-        WebDriverWait(driver, 3).until(
+        name_error = WebDriverWait(driver, 3).until(
             expected_conditions.visibility_of_element_located(SigningLocators.NAME_ERROR))
 
         assert driver.current_url == current_url
+        assert name_error.text == "Name is required"
 
     def test_email_field_wrong_format(self, driver, register_page):
 
@@ -62,10 +63,11 @@ class TestRegistration:
 
         driver.find_element(*ButtonsLocators.REGISTER_BUTTON).click()
 
-        WebDriverWait(driver, 3).until(
+        email_error = WebDriverWait(driver, 3).until(
             expected_conditions.visibility_of_element_located(SigningLocators.EMAIL_ERROR))
 
         assert driver.current_url == current_url
+        assert email_error.text == "Invalid email"
 
     def test_password_field_3_letters(self, driver, register_page):
         current_url = driver.current_url
@@ -80,12 +82,14 @@ class TestRegistration:
 
         driver.find_element(*ButtonsLocators.REGISTER_BUTTON).click()
 
-        WebDriverWait(driver, 3).until(
+        password_error = WebDriverWait(driver, 3).until(
             expected_conditions.visibility_of_element_located(SigningLocators.WRONG_PASSWORD))
 
         assert driver.current_url == current_url
+        assert password_error.text == "Invalid password"
 
-    def test_password_field_error_text(self, driver, register_page):
+    def test_password_field_empty(self, driver, register_page):
+        current_url = driver.current_url
 
         name_data, email_data, password_data = get_sign_up_data()
 
@@ -93,13 +97,12 @@ class TestRegistration:
 
         driver.find_element(*SigningLocators.EMAIL_FIELD).send_keys(email_data)
 
-        driver.find_element(*SigningLocators.PASSWORD_FIELD).send_keys('123')
-
         driver.find_element(*ButtonsLocators.REGISTER_BUTTON).click()
 
-        error_text = WebDriverWait(driver, 3).until(
+        password_error = WebDriverWait(driver, 3).until(
             expected_conditions.visibility_of_element_located(SigningLocators.WRONG_PASSWORD))
 
-        assert error_text.text == "Invalid password"
+        assert driver.current_url == current_url
+        assert password_error.text == "Password is required"
 
 
