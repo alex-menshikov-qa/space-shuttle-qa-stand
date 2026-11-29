@@ -44,22 +44,19 @@ class TestAutopilotLogin:
         assert response.status_code == 400, "Expected status code 400 for missing password"
         assert response.json()['message'] == "Insufficient data to log in"
 
-    @allure.title("Test login with invalid credentials")
-    def test_login_with_invalid_credentials(self, login_autopilot):
-        payload = {
-            "login": "inv@/_idLogin",
-            "password": "invalidPassword"
-        }
-        response = login_autopilot(payload)
-        assert response.status_code == 404, "Expected status code 404 for incorrect login or password"
+    @allure.title("Test login with a wrong password")
+    def test_login_with_wrong_password(self, setup_and_teardown, login_autopilot):
+        payload, response = setup_and_teardown
+        wrong_password = "0000" if payload['password'] != "0000" else "1111"
+        login_response = login_autopilot({"login": payload['login'], "password": wrong_password})
+        assert login_response.status_code == 404, "Expected status code 404 for a wrong password"
+        assert login_response.json()['message'] == "Account not found"
 
-    @allure.title("Test login without one field")
-    def test_login_without_one_field_error(self, generate_user_data, login_autopilot):
-        payload = {
-            "password": generate_user_data['password']
-        }
-        response = login_autopilot(payload)
-        assert response.status_code == 400, "Expected status code 400 for missing field"
+    @allure.title("Test login without both fields")
+    def test_login_without_both_fields(self, login_autopilot):
+        response = login_autopilot({})
+        assert response.status_code == 400, "Expected status code 400 for an empty body"
+        assert response.json()['message'] == "Insufficient data to log in"
 
     @allure.title("Test login for nonexistent user")
     def test_login_for_nonexistent_user(self, login_autopilot):

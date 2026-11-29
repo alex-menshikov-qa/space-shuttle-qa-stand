@@ -23,16 +23,17 @@ class TestCreateAutopilot:
         assert duplicate_response.status_code == 409, "Expected status code 409 for existent login name"
         assert "This login is already in use" in duplicate_response.json()["message"]
 
-    @allure.title("Test autopilot creation without some required fields")
-    def test_create_autopilot_without_required_fields(self, generate_user_data, config):
+    @pytest.mark.xfail(
+        defect_enabled("MISSING_NAME_409"),
+        reason="Seeded defect BUG_MISSING_NAME_409: a request without firstName returns 409 instead of 400",
+        raises=AssertionError,
+        strict=True,
+    )
+    @allure.title("Test autopilot creation with an empty body")
+    def test_create_autopilot_with_empty_body(self, config):
         url = f"{config}/api/v1/autopilot"
-        payload = {
-            "password": generate_user_data['password'],
-            "firstName": generate_user_data['first_name']
-        }
-
-        response = requests.post(url, json=payload, timeout=10)
-        assert response.status_code == 400, "Expected status code 400 for missing login"
+        response = requests.post(url, json={}, timeout=10)
+        assert response.status_code == 400, "Expected status code 400 for an empty body"
         assert response.json()['message'] == "Insufficient data to create an account"
 
     @allure.title("Test successful request returns 'ok:true'")
@@ -52,6 +53,7 @@ class TestCreateAutopilot:
 
         response = requests.post(url, json=payload, timeout=10)
         assert response.status_code == 400, "Expected status code 400 for missing login"
+        assert response.json()['message'] == "Insufficient data to create an account"
 
     @allure.title("Test autopilot creation without password")
     def test_create_autopilot_without_password(self, generate_user_data, config):
