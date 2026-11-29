@@ -8,7 +8,6 @@ pytestmark = pytest.mark.api
 
 
 @allure.suite("Order Management")
-@allure.title("Test Order Creation")
 class TestCreateOrder:
 
     @allure.title("Test creating order with different color options")
@@ -18,7 +17,6 @@ class TestCreateOrder:
         (["PINKY_SWEAR", "GRAY_RAINBOW"], 201),
         ([], 201),
     ])
-    @allure.step("Create order with specified color")
     def test_create_order_with_color(self, config, color, expected_status):
         url = f"{config}/api/v1/orders"
         payload = {**OrderData.get_order_data(), "color": color}
@@ -30,7 +28,6 @@ class TestCreateOrder:
             assert response.status_code == expected_status, f"Expected status {expected_status}, got {response.status_code}"
 
     @allure.title("Test order creation and check 'track' field in response")
-    @allure.step("Create order and verify 'track' field in response")
     def test_create_order_and_check_track_field(self, config):
         url = f"{config}/api/v1/orders"
         payload = {**OrderData.get_order_data(), "color": ["PINKY_SWEAR"]}
