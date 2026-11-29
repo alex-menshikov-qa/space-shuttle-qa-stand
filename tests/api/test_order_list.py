@@ -15,6 +15,7 @@ class TestGetOrderList:
     def test_get_orders_response_list(self, config):
         url = f"{config}/api/v1/orders"
         response = requests.get(url)
+        assert response.status_code == 200, "Expected status code 200 for the order list"
         response_json = response.json()
 
         with allure.step("Check that 'orders' key is present in the response"):
