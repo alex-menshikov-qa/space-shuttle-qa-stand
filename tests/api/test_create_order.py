@@ -38,7 +38,9 @@ class TestCreateOrder:
         with allure.step("Sending POST request to create order with color: PINKY_SWEAR"):
             response = requests.post(url, json=payload)
 
+        assert response.status_code == 201, "Expected status code 201 for order creation"
         response_json = response.json()
 
         with allure.step("Verifying 'track' field is present in the response"):
             assert "track" in response_json, "Response should contain 'track' field"
+            assert isinstance(response_json["track"], int), "'track' should be a number"
