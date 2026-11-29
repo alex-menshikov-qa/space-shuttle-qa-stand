@@ -1,6 +1,6 @@
 import allure
 import pytest
-from data import LoginData
+from data import OrderFormData
 
 
 pytestmark = pytest.mark.ui
@@ -13,14 +13,14 @@ class TestOrderPage:
         'entrance,name,surname,address,station,phone,date,period',
         (
                 [
-                    LoginData.LOGIN_PAGE_ENTRANCE[0], LoginData.FIRST_NAME[0],
-                    LoginData.LAST_NAME[0], LoginData.ADDRESS[0], LoginData.STATION[0], LoginData.PHONE[0],
-                    LoginData.RENTAL_DATE[0], LoginData.RENTAL_PERIOD[0]
+                    OrderFormData.ORDER_BUTTONS[0], OrderFormData.FIRST_NAME[0],
+                    OrderFormData.LAST_NAME[0], OrderFormData.ADDRESS[0], OrderFormData.STATION[0], OrderFormData.PHONE[0],
+                    OrderFormData.RENTAL_DATE[0], OrderFormData.RENTAL_PERIOD[0]
                 ],
                 [
-                    LoginData.LOGIN_PAGE_ENTRANCE[1], LoginData.FIRST_NAME[1],
-                    LoginData.LAST_NAME[1], LoginData.ADDRESS[1], LoginData.STATION[1], LoginData.PHONE[1],
-                    LoginData.RENTAL_DATE[1], LoginData.RENTAL_PERIOD[1]
+                    OrderFormData.ORDER_BUTTONS[1], OrderFormData.FIRST_NAME[1],
+                    OrderFormData.LAST_NAME[1], OrderFormData.ADDRESS[1], OrderFormData.STATION[1], OrderFormData.PHONE[1],
+                    OrderFormData.RENTAL_DATE[1], OrderFormData.RENTAL_PERIOD[1]
                 ]
         )
     )
