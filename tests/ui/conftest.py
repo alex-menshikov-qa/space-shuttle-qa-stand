@@ -1,14 +1,15 @@
+import os
 from urllib.error import URLError
 from urllib.request import urlopen
-import allure
 
-import os
+import allure
 import pytest
 from selenium import webdriver
-from add.config import Config
-from add.locators import ButtonsLocators
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
+
+from add.config import Config
+from add.locators import ButtonsLocators
 
 
 def is_base_url_available(url):
