@@ -22,7 +22,7 @@ class TestCreateOrder:
         payload = {**OrderData.get_order_data(), "color": color}
 
         with allure.step(f"Sending POST request with color: {color}"):
-            response = requests.post(url, json=payload)
+            response = requests.post(url, json=payload, timeout=10)
 
         with allure.step(f"Verifying response status code is {expected_status}"):
             assert response.status_code == expected_status, f"Expected status {expected_status}, got {response.status_code}"
@@ -33,7 +33,7 @@ class TestCreateOrder:
         payload = {**OrderData.get_order_data(), "color": ["PINKY_SWEAR"]}
 
         with allure.step("Sending POST request to create order with color: PINKY_SWEAR"):
-            response = requests.post(url, json=payload)
+            response = requests.post(url, json=payload, timeout=10)
 
         assert response.status_code == 201, "Expected status code 201 for order creation"
         response_json = response.json()

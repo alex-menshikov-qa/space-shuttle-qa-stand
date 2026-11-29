@@ -47,7 +47,7 @@ def register_new_autopilot(config, generate_user_data):
                 "firstName": generate_user_data['first_name']
             }
 
-        response = requests.post(url, json=payload)
+        response = requests.post(url, json=payload, timeout=10)
         return payload, response
 
     return register
@@ -60,7 +60,7 @@ def delete_autopilot(config):
     def delete(payload):
         autopilot_id = payload.get("id")
         if autopilot_id:
-            response = requests.delete(f"{url}/{autopilot_id}")
+            response = requests.delete(f"{url}/{autopilot_id}", timeout=10)
             return response
         return None
 
@@ -72,7 +72,7 @@ def login_autopilot(config):
     url = f"{config}/api/v1/autopilot/login"
 
     def login(payload):
-        response = requests.post(url, json=payload)
+        response = requests.post(url, json=payload, timeout=10)
         return response
 
     return login

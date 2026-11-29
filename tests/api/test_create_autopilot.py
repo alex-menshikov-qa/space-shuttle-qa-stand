@@ -31,7 +31,7 @@ class TestCreateAutopilot:
             "firstName": generate_user_data['first_name']
         }
 
-        response = requests.post(url, json=payload)
+        response = requests.post(url, json=payload, timeout=10)
         assert response.status_code == 400, "Expected status code 400 for missing login"
         assert response.json()['message'] == "Insufficient data to create an account"
 
@@ -50,7 +50,7 @@ class TestCreateAutopilot:
             "firstName": generate_user_data['first_name']
         }
 
-        response = requests.post(url, json=payload)
+        response = requests.post(url, json=payload, timeout=10)
         assert response.status_code == 400, "Expected status code 400 for missing login"
 
     @allure.title("Test autopilot creation without password")
@@ -61,7 +61,7 @@ class TestCreateAutopilot:
             "firstName": generate_user_data['first_name']
         }
 
-        response = requests.post(url, json=payload)
+        response = requests.post(url, json=payload, timeout=10)
         assert response.status_code == 400, "Expected status code 400 for missing password"
 
     @pytest.mark.xfail(
@@ -78,7 +78,7 @@ class TestCreateAutopilot:
             "password": generate_user_data['password'],
         }
 
-        response = requests.post(url, json=payload)
+        response = requests.post(url, json=payload, timeout=10)
         assert response.status_code == 400, "Expected status code 400 for missing first name"
 
     @allure.title("Test autopilot with existent login")
