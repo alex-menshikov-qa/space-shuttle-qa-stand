@@ -21,12 +21,7 @@ class BasePage:
         element.send_keys(text)
 
     def click_element(self, locator, timeout=10):
-        element = self.find_element(locator, timeout)
-        if element:
-            WebDriverWait(self.driver, timeout).until(EC.element_to_be_clickable(locator))
-            element.click()
-        else:
-            pytest.fail(f"Failed to click on element with locator {locator}.")
+        WebDriverWait(self.driver, timeout).until(EC.element_to_be_clickable(locator)).click()
 
     def get_text_from_element(self, locator, timeout=10):
         element = self.find_element(locator, timeout)
