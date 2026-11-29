@@ -27,6 +27,7 @@ class TestAutopilotLogin:
             "password": generate_user_data['password']
         }
         response = login_autopilot(payload)
+        assert response.status_code == 400, "Expected status code 400 for missing login"
         assert response.json()['message'] == "Insufficient data to log in"
 
     @pytest.mark.xfail(
@@ -41,6 +42,7 @@ class TestAutopilotLogin:
             "login": generate_user_data['login']
         }
         response = login_autopilot(payload)
+        assert response.status_code == 400, "Expected status code 400 for missing password"
         assert response.json()['message'] == "Insufficient data to log in"
 
     @allure.step("Test login with invalid credentials")
@@ -78,4 +80,5 @@ class TestAutopilotLogin:
         }
 
         login_response = login_autopilot(login_payload)
+        assert login_response.status_code == 200, "Expected status code 200 for successful login"
         assert 'id' in login_response.json(), "Response should contain autopilot ID"
