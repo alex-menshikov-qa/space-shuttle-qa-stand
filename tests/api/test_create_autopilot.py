@@ -21,6 +21,7 @@ class TestCreateAutopilot:
     def test_create_duplicate_autopilot(self, register_new_autopilot, setup_and_teardown):
         payload, response = setup_and_teardown
         duplicate_payload, duplicate_response = register_new_autopilot(payload)
+        assert duplicate_response.status_code == 409, "Expected status code 409 for existent login name"
         assert "This login is already in use" in duplicate_response.json()["message"]
 
     @allure.step("Test autopilot creation without some required fields")
@@ -39,6 +40,7 @@ class TestCreateAutopilot:
     def test_successful_request_ok_true(self, setup_and_teardown):
         payload, response = setup_and_teardown
 
+        assert response.status_code == 201, "Expected status code 201 for successful registration"
         assert response.json() == {"ok": True}, "Response should be {'ok': True}"
 
     @allure.step("Test autopilot creation without login")
