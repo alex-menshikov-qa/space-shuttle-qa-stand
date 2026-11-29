@@ -1,5 +1,6 @@
 from urllib.error import URLError
 from urllib.request import urlopen
+import allure
 
 import os
 import pytest
@@ -49,3 +50,21 @@ def credentials():
     if not (Config.TEST_EMAIL and Config.TEST_PASSWORD):
         pytest.skip("Set TEST_EMAIL and TEST_PASSWORD to run login-dependent tests")
     return Config.TEST_EMAIL, Config.TEST_PASSWORD
+
+
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    """Attaches a screenshot to the Allure report when a UI test fails."""
+    outcome = yield
+    report = outcome.get_result()
+    if report.when == "call" and report.failed:
+        driver = item.funcargs.get("driver")
+        if driver is not None:
+            try:
+                allure.attach(
+                    driver.get_screenshot_as_png(),
+                    name="Screenshot on failure",
+                    attachment_type=allure.attachment_type.PNG,
+                )
+            except Exception:
+                pass  # the browser may be gone already; the test has failed anyway
