@@ -48,6 +48,21 @@ def credentials():
     if not (Config.TEST_EMAIL and Config.TEST_PASSWORD):
         pytest.skip("Set TEST_EMAIL and TEST_PASSWORD to run login-dependent tests")
     return Config.TEST_EMAIL, Config.TEST_PASSWORD
+    
+
+@pytest.fixture
+def created_users():
+    users = []
+
+    yield users
+
+    for email, password in users:
+        login = requests.post(f"{Config.URL}/api/v1/auth/login",
+                              json={"email": email, "password": password}, timeout=10)
+        if login.status_code == 200:
+            token = login.json()["access_token"]
+            requests.delete(f"{Config.URL}/api/v1/auth/me",
+                            headers={"Authorization": f"Bearer {token}"}, timeout=10)
 
 
 @pytest.hookimpl(hookwrapper=True)

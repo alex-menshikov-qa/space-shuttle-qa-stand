@@ -16,8 +16,10 @@ class TestRegistration:
         assert driver.current_url == f"{Config.URL}/register", 'Url is wrong'
 
     @allure.title("Successful registration leads to the sign-in form")
-    def test_sign_up(self, driver, register_page):
+    def test_sign_up(self, driver, register_page, created_users):
         name_data, email_data, password_data = get_sign_up_data()
+
+        created_users.append((email_data, password_data))
 
         driver.find_element(*SigningLocators.NAME_FIELD).send_keys(name_data)
 
