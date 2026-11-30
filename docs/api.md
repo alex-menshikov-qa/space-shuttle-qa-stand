@@ -40,9 +40,10 @@ or a number where a string is expected all give the `400` below.
 (no id segment at all) is a `405`: that path belongs to `DELETE /autopilot/{id}`.
 
 **Autopilot rules.** `login` — 2–10 Latin ("Aurebesh") letters; `password` — exactly 4 digits, sent as
-a string; `firstName` — 2–10 Latin letters, required. Passwords are stored as argon2id hashes in
-`autopilots.password_hash`. Deleting an autopilot frees its login; orders it had accepted are no
-longer found by track or listed.
+a string; `firstName` — 2–10 Latin letters, required. The stand is stricter here than my 2023
+checklist, which accepted a Cyrillic, empty or missing `firstName`: it follows the contract the API
+tests check. Passwords are stored as argon2id hashes in `autopilots.password_hash`. Deleting an
+autopilot frees its login; orders it had accepted are no longer found by track or listed.
 
 **Order fields.**
 
