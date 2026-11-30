@@ -87,3 +87,13 @@ def setup_and_teardown(register_new_autopilot, login_autopilot, delete_autopilot
     login_response = login_autopilot({"login": payload["login"], "password": payload["password"]})
     if login_response.status_code == 200:
         delete_autopilot({"id": login_response.json()["id"]})
+
+
+@pytest.fixture
+def created_orders(config):
+    tracks = []
+
+    yield tracks
+
+    for track in tracks:
+        requests.put(f"{config}/api/v1/orders/cancel", json={"track": track}, timeout=10)
