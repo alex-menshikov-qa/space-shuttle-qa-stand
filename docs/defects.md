@@ -2,8 +2,6 @@
 
 Part of the [space-shuttle-qa-stand](../README.md) documentation.
 
-## Known defects
-
 The stand can deliberately reproduce bugs ("seeded defects") so tests can catch them: 48 flags,
 41 of which reproduce bugs from my 2023 bug reports. **Origin** says where each comes from:
 `SSI-n` — a bug report (Web, order status: SSI-3…SSI-28 and SSI-95; API: SSI-29…SSI-62; Web, order
@@ -76,7 +74,7 @@ below links to its report.
 | `BUG_ORDERS_PAGE_FROM_ONE` | new (2026) | API | `GET /orders` counts pages from one: `page=0` and `page=1` return the same first page, `page=2` the second; `pageInfo.page` is as requested | pages from zero: `page=1` is the second page |
 | `BUG_ORDERS_LIMIT_OVER_30` | new (2026) | API | `GET /orders` accepts a `limit` above 30 and returns as many orders as asked; `pageInfo.limit` is as requested (`limit=0` is still a `400`) | `400` "Parameter 'limit' must be a number from 1 to 30" |
 
-### Not seeded
+## Not seeded
 
 These 20 bug reports are not reproduced by a flag.
 
@@ -97,7 +95,7 @@ These 20 bug reports are not reproduced by a flag.
 | [SSI-93](bug-reports/web-order-form.md#ssi-93) | calendar arrows on both sides of a centred month label, an extra arrow at the top | three layout details in one report, checkable by geometry only |
 | [SSI-96…SSI-102](bug-reports/mobile.md#ssi-96) | the autopilot mobile app: push notification, "No HoloNet access" window | there is no mobile app on the stand |
 
-### Environments
+## Environments
 
 The bug reports were filed in two environments. On this stand they map onto the browsers the
 tests use: **"Beskar, 1920×1080" is Chrome** and **"Vulptex Browser, 1280×720" is Firefox**, each at
@@ -119,7 +117,10 @@ Notes:
 - `BUG_MISSING_NAME_409` answers `409` whenever `firstName` is absent or `null`, whatever the other fields are.
 - `BUG_LOGIN_NO_PASSWORD_504` covers a missing, `null` or empty `password`; a missing `login` is still `400`.
 - The two "still found" flags affect the search by track number only: such orders are not
-  listed by `GET /orders` and cannot be accepted or finished.
+  listed by `GET /orders` and cannot be accepted or finished. `PUT /orders/cancel` finds the order
+  by track number too: with `BUG_CANCELED_ORDER_VISIBLE` an already canceled order is canceled
+  again (`200 {"ok": true}`), and with `BUG_TRACK_DELETED_AUTOPILOT` the order of a deleted
+  autopilot answers `409` "This order is already in progress" (it had been accepted).
 - The `BUG_FORM_*` flags bend the one set of field rules the form, the server and
   `POST /api/v1/orders` share, so each acts in the browser and in the API alike. Each changes its
   own rule only: with `BUG_FORM_COMMENT_LENGTH` alone a long comment must still consist of allowed

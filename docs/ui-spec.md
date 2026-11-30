@@ -2,9 +2,7 @@
 
 Part of the [space-shuttle-qa-stand](../README.md) documentation.
 
-## UI
-
-### Site map
+## Site map
 
 ```
 /                    rental landing: pitch, FAQ, Order, cookie banner
@@ -56,7 +54,7 @@ Texts live in `app/data/faq.json`.
 The session is an httpOnly cookie `access_token` holding the same JWT the API issues.
 Forms have `novalidate` and no `maxlength`: every error is our own DOM element under the field.
 
-### Order form
+## Order form
 
 One page, two steps; the page posts to `POST /api/v1/orders`, so the form and the API share the
 field rules and messages listed under [Order fields](api.md#autopilot-station-and-order-api).
@@ -94,7 +92,7 @@ The station list and the period list open in the page flow: they push the rest o
 and never cover another field. The calendar is a drop-down over the form: opening or closing it
 moves nothing.
 
-### Order status
+## Order status
 
 `/track?t=<number>` has three variants: no number (search row only), found, not found. The search
 row — the **Order Number** field and **View**, by click or Enter — is present in all of them.
@@ -133,7 +131,7 @@ are white with a black border and black text; Order Status in the header is tran
 not react to the pointer. Under the pointer **Order** becomes `#333333` in the header and on the
 landing, and `#444444` on step 2 of the form.
 
-### Shipyard
+## Shipyard
 
 `/shipyard`, title "Build your shuttle": the catalog on the left, the build on the right.
 
@@ -166,7 +164,7 @@ ActionChains(driver).click_and_hold(card).move_to_element(build).release().perfo
 
 Checked with Selenium in headless Chrome and headless Firefox.
 
-### Locators
+## Locators
 
 Every interactive element and every message has a `data-testid` (form controls also have the same `id`).
 Pattern: `<page>-<element>-<kind>`.
