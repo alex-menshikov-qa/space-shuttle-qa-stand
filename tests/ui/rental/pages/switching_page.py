@@ -1,7 +1,7 @@
 import allure
 
 from data import Links
-from locators.order_page_locators import OrderPageLocators, ButtonsLocators
+from locators.order_page_locators import OrderPageLocators
 from pages.base_page import BasePage
 from locators.switching_page_locators import SwitchingPageLocators
 from locators.main_page_locators import MainPageLocators
