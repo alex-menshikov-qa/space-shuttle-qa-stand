@@ -161,9 +161,9 @@ The tests read the stand's `.env` by themselves, so there is nothing to export:
 python-dotenv. A variable already set in the environment wins over `.env`. Without `BASE_URL` the
 suites use `http://localhost:8000`. To test another stand, change `BASE_URL`.
 
-**If the stand is not reachable**, every suite is skipped with a reason instead of failing: the
-shipyard `driver` fixture opens `BASE_URL` first, and the rental and API suites each have a
-session-scoped autouse fixture that calls `GET /health`.
+**If the stand is not reachable**, every suite is skipped with a reason instead of failing: each of
+the three suites has a session-scoped autouse fixture, `stand_is_up`, that calls `GET /health`
+once before its first test.
 
 On Windows, if `app` exits with `exec app/entrypoint.sh: no such file or directory`, the clone
 predates `.gitattributes` and the script has CRLF line endings. Restore it and rebuild:
@@ -184,9 +184,10 @@ such as a `BROWSER` variable:
 Selenium ≥ 4.6 includes Selenium Manager: it finds the installed Chrome and Firefox and matching
 drivers, downloading a driver on first use if needed, so there is nothing to install by hand.
 
-**xfail and seeded defects.** Two API tests check behaviour that a seeded defect breaks:
-`test_login_without_password` (`BUG_LOGIN_NO_PASSWORD_504`) and
-`test_create_autopilot_without_first_name` (`BUG_MISSING_NAME_409`). Each is marked `xfail` only
+**xfail and seeded defects.** Three API tests check behaviour that a seeded defect breaks:
+`test_login_without_password` (`BUG_LOGIN_NO_PASSWORD_504`), and
+`test_create_autopilot_without_first_name` and `test_create_autopilot_with_empty_body`
+(both `BUG_MISSING_NAME_409`). Each is marked `xfail` only
 when its flag is on in the tests' environment (read from the same `.env` as the stand, so restart
 the stand after changing it), with `strict=True` and `raises=AssertionError`: only a failed assertion
 counts as the expected failure, and a pass with the flag on fails the test. With no `BUG_*` flags
