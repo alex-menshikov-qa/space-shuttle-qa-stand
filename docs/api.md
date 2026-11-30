@@ -31,7 +31,7 @@ or a number where a string is expected all give the `400` below.
 | `GET /orders[?autopilotId=&limit=&page=&nearestStation=]` | `200 {"orders": [...], "pageInfo": {page, total, limit}, "availableStations": [{number, name, color}]}` — one page of orders, see [Order list](#order-list) | `400` "Parameter 'limit' must be a number from 1 to 30" · "Parameter 'page' must be a number, 0 or greater" · "Parameter 'nearestStation' must be a JSON array of station numbers as strings" · "Station {number} not found" · `404` "Autopilot with identifier {autopilotId} not found" |
 | `GET /orders/track?t=` | `200 {"order": {...}}` | `400` "Insufficient data to perform the search" (no `t`) · `404` "Order not found" |
 | `PUT /orders/accept/{id}?autopilotId=` | `200 {"ok": true}` | `400` "Insufficient data to perform the search" · `404` "There is no order with such id" / "There is no autopilot with such id" · `409` "This order is already in progress" |
-| `PUT /orders/finish/{id}` | `200 {"ok": true}` | `404` "There is no order with such id" · `409` "This order cannot be finished" (not accepted yet, or already finished) |
+| `PUT /orders/finish/{id}` | `200 {"ok": true}` | `400` "Insufficient data to perform the search" · `404` "There is no order with such id" · `409` "This order cannot be finished" (not accepted yet, or already finished) |
 | `PUT /orders/cancel` `{track}` | `200 {"ok": true}` | `400` "Insufficient data to perform the search" · `404` "Order not found" · `409` "This order is already in progress" |
 | `GET /ping` | `200`, `text/plain`, body `pong` — the API is up; no database involved (that is `/health`) | — |
 
