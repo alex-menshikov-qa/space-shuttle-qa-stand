@@ -43,7 +43,7 @@ templates.env.globals.update(
     nav_items=NAV_ITEMS,
     header_search_placeholder=header_search_placeholder,
     header_search_button=header_search_button,
-    validation_rules=validation.client_rules(),
+    validation_rules=validation.client_rules,
 )
 
 
