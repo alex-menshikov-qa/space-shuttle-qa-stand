@@ -62,12 +62,21 @@ jobs:
 
       # The runner image ships both browsers and their drivers; Selenium Manager
       # finds them, so UI tests need no extra setup. Fails if any is missing.
+      # The versions are also kept for the Environment widget of the Allure report.
       - name: Browsers and drivers on the runner
         run: |
-          google-chrome --version
-          "$CHROMEWEBDRIVER/chromedriver" --version
-          firefox --version
-          "$GECKOWEBDRIVER/geckodriver" --version
+          chrome=$(google-chrome --version)
+          chromedriver=$("$CHROMEWEBDRIVER/chromedriver" --version)
+          firefox=$(firefox --version)
+          geckodriver=$("$GECKOWEBDRIVER/geckodriver" --version)
+          geckodriver=${geckodriver%%$'\n'*}
+          printf '%s\n' "$chrome" "$chromedriver" "$firefox" "$geckodriver"
+          {
+            echo "Chrome=$(echo "$chrome" | awk '{print $NF}')"
+            echo "ChromeDriver=$(echo "$chromedriver" | awk '{print $2}')"
+            echo "Firefox=$(echo "$firefox" | awk '{print $NF}')"
+            echo "geckodriver=$(echo "$geckodriver" | awk '{print $2}')"
+          } > "$RUNNER_TEMP/versions.properties"
 
       - name: Run tests
         run: |
@@ -117,6 +126,21 @@ jobs:
             "reportName": "Allure report"
           }
           EOF
+
+      # Written after pytest: it runs with --clean-alluredir.
+      - name: Allure environment
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p allure-results
+          . /etc/os-release
+          {
+            echo "Python=$(python --version | awk '{print $2}')"
+            cat "$RUNNER_TEMP/versions.properties" 2>/dev/null || true
+            echo "OS=${PRETTY_NAME} (runner image ${ImageOS:-?} ${ImageVersion:-?})"
+            echo "TEST_HOOKS=${TEST_HOOKS}"
+            echo "Commit=${GITHUB_SHA::7}"
+          } > allure-results/environment.properties
+          cat allure-results/environment.properties
 
       - name: Generate Allure report
         if: ${{ !cancelled() }}

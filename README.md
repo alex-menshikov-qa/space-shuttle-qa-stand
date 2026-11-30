@@ -7,7 +7,7 @@
 PostgreSQL database, built to be tested: my automation suites in `tests/` (pytest, Selenium,
 Requests, Allure) run against it in CI instead of third-party training stands. It has stable
 locators, a documented contract, a seeded test user, and 48 switchable
-[known defects](docs/defects.md#known-defects) for the tests to catch; 41 of them reproduce 78 of my bug reports.
+[known defects](docs/defects.md#known-defects) for manual and automated testing; 41 of them reproduce 78 of my bug reports.
 
 The story: **Space Shuttle Inc** rents shuttles on Coruscant. A shuttle flies to the customer by
 itself, steered by its autopilot, a droid employee who takes orders through the API. At the Shipyard
@@ -209,7 +209,8 @@ not the password.
    (the runner image ships all four; the step fails if one is missing)
 5. `pytest`. Exit code 5 ("no tests collected") is reported as a notice and treated as success;
    any other failure fails the job
-6. Allure report (pinned Allure CLI) uploaded as the `allure-report` artifact
+6. Allure report (pinned Allure CLI) uploaded as the `allure-report` artifact; its Environment
+   widget shows the Python, browser and driver versions, the runner OS, `TEST_HOOKS` and the commit
 7. On `main` only (pushes and manual runs, never pull requests): the same report is published to
    GitHub Pages by the `publish-report` job
 8. On failure: `docker compose logs`; always: `docker compose down -v`

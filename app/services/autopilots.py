@@ -89,12 +89,15 @@ def authenticate(session: Session, login: Any, password: Any) -> Autopilot | Non
     """The autopilot for a correct login/password pair, otherwise None.
 
     Raises InsufficientData if either field is missing, empty or not a string.
-    Autopilots created through a rules defect log in with the text of what
-    was sent (the number 1234 as "1234").
+    The LOGIN_NO_PASSWORD_504 defect acts only once the login is in place: a
+    missing login is always InsufficientData. Autopilots created through a
+    rules defect log in with the text of what was sent (the number 1234 as "1234").
     """
+    if not (isinstance(login, str) and login):
+        raise InsufficientData
     if password in (None, "") and defects.is_enabled("LOGIN_NO_PASSWORD_504"):
         raise Unavailable
-    if not (isinstance(login, str) and login and isinstance(password, str) and password):
+    if not (isinstance(password, str) and password):
         raise InsufficientData
     autopilot = get_by_login(session, login)
     if not security.verify_password(autopilot.password_hash if autopilot else None, password):

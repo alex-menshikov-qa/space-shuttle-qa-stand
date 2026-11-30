@@ -12,7 +12,7 @@
     {% block content %}{% endblock %}
   </main>
   {% block after_main %}{% endblock %}
-  <script id="validation-rules" type="application/json">{{ validation_rules | tojson }}</script>
+  <script id="validation-rules" type="application/json">{{ validation_rules() | tojson }}</script>
   <script src="/static/js/forms.js" defer></script>
   <script src="/static/js/header.js" defer></script>
   <script src="/static/js/modal.js" defer></script>
