@@ -48,7 +48,7 @@ def credentials():
     if not (Config.TEST_EMAIL and Config.TEST_PASSWORD):
         pytest.skip("Set TEST_EMAIL and TEST_PASSWORD to run login-dependent tests")
     return Config.TEST_EMAIL, Config.TEST_PASSWORD
-    
+
 
 @pytest.fixture
 def created_users():
@@ -81,3 +81,14 @@ def pytest_runtest_makereport(item, call):
                 )
             except Exception:
                 pass  # the browser may be gone already; the test has failed anyway
+
+
+@pytest.fixture
+def created_orders():
+    tracks = []
+
+    yield tracks
+
+    for track in tracks:
+        requests.put(f"{Links.URL}/api/v1/orders/cancel", json={"track": track}, timeout=10)
+

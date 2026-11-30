@@ -24,7 +24,7 @@ class TestOrderPage:
                 ]
         )
     )
-    def test_order(self, driver, order_page, entrance, name, surname, address, station, phone, date, period):
+    def test_order(self, driver, order_page, created_orders, entrance, name, surname, address, station, phone, date, period):
         order_page.open_order_page(entrance)
         order_page.load_for_whom_page()
         order_page.enter_first_name(name)
@@ -41,5 +41,6 @@ class TestOrderPage:
         order_page.submit_order()
 
         confirmation_window = order_page.get_confirmation_window()
+        created_orders.append(confirmation_window.get_attribute("data-track"))
         assert confirmation_window.is_displayed(), "Confirmation window didn't appear!"
 
