@@ -1,3 +1,4 @@
+import allure
 import pytest
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
@@ -9,6 +10,7 @@ pytestmark = pytest.mark.ui
 
 
 class TestLoggingOut:
+    @allure.title("Sign out from the account page")
     def test_logging_out_button(self, driver, credentials):
         email, password = credentials
         driver.get(Config.URL)

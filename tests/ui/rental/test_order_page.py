@@ -1,6 +1,6 @@
 import allure
 import pytest
-from data import LoginData
+from data import OrderFormData
 
 
 pytestmark = pytest.mark.ui
@@ -13,18 +13,18 @@ class TestOrderPage:
         'entrance,name,surname,address,station,phone,date,period',
         (
                 [
-                    LoginData.LOGIN_PAGE_ENTRANCE[0], LoginData.FIRST_NAME[0],
-                    LoginData.LAST_NAME[0], LoginData.ADDRESS[0], LoginData.STATION[0], LoginData.PHONE[0],
-                    LoginData.RENTAL_DATE[0], LoginData.RENTAL_PERIOD[0]
+                    OrderFormData.ORDER_BUTTONS[0], OrderFormData.FIRST_NAME[0],
+                    OrderFormData.LAST_NAME[0], OrderFormData.ADDRESS[0], OrderFormData.STATION[0], OrderFormData.PHONE[0],
+                    OrderFormData.RENTAL_DATE[0], OrderFormData.RENTAL_PERIOD[0]
                 ],
                 [
-                    LoginData.LOGIN_PAGE_ENTRANCE[1], LoginData.FIRST_NAME[1],
-                    LoginData.LAST_NAME[1], LoginData.ADDRESS[1], LoginData.STATION[1], LoginData.PHONE[1],
-                    LoginData.RENTAL_DATE[1], LoginData.RENTAL_PERIOD[1]
+                    OrderFormData.ORDER_BUTTONS[1], OrderFormData.FIRST_NAME[1],
+                    OrderFormData.LAST_NAME[1], OrderFormData.ADDRESS[1], OrderFormData.STATION[1], OrderFormData.PHONE[1],
+                    OrderFormData.RENTAL_DATE[1], OrderFormData.RENTAL_PERIOD[1]
                 ]
         )
     )
-    def test_order(self, driver, order_page, entrance, name, surname, address, station, phone, date, period):
+    def test_order(self, driver, order_page, created_orders, entrance, name, surname, address, station, phone, date, period):
         order_page.open_order_page(entrance)
         order_page.load_for_whom_page()
         order_page.enter_first_name(name)
@@ -41,5 +41,6 @@ class TestOrderPage:
         order_page.submit_order()
 
         confirmation_window = order_page.get_confirmation_window()
+        created_orders.append(confirmation_window.get_attribute("data-track"))
         assert confirmation_window.is_displayed(), "Confirmation window didn't appear!"
 

@@ -22,7 +22,7 @@ def driver():
         firefox_options = webdriver.FirefoxOptions()
         firefox_options.add_argument('--headless')
         firefox = webdriver.Firefox(options=firefox_options)
-        firefox.maximize_window()
+        firefox.set_window_size(1920, 1080)
         firefox.get(Links.URL)
     yield firefox
     with allure.step("Close driver"):
@@ -42,3 +42,13 @@ def order_page(driver):
 @pytest.fixture
 def switching_page(driver):
     return SwitchingPage(driver)
+
+
+@pytest.fixture
+def created_orders():
+    tracks = []
+
+    yield tracks
+
+    for track in tracks:
+        requests.put(f"{Links.URL}/api/v1/orders/cancel", json={"track": track}, timeout=10)

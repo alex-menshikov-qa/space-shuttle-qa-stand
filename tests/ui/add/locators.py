@@ -36,6 +36,10 @@ class ShipyardPageLocators:
     ENGINES_SECTION = By.CSS_SELECTOR, "[data-testid='shipyard-section-engines-title']"  # "Engines" section heading
     MODULES_SECTION = By.CSS_SELECTOR, "[data-testid='shipyard-section-modules-title']"  # "Modules" section heading
     SHIPYARD_PAGE = By.CSS_SELECTOR, "[data-testid='shipyard-title']"  # "Build your shuttle" page title
+    CATALOG = By.CSS_SELECTOR, "[data-testid='shipyard-catalog']"  # scrolling catalog
+    HULLS_BLOCK = By.CSS_SELECTOR, "[data-testid='shipyard-section-hulls']"  # "Hulls" section
+    ENGINES_BLOCK = By.CSS_SELECTOR, "[data-testid='shipyard-section-engines']"  # "Engines" section
+    MODULES_BLOCK = By.CSS_SELECTOR, "[data-testid='shipyard-section-modules']"  # "Modules" section
 
 
 class HomePageLocators:

@@ -28,8 +28,8 @@ class Answers:
     ANSWER_8 = 'Yes. Bring snacks: it is a long flight.'
 
 
-class LoginData:
-    LOGIN_PAGE_ENTRANCE = [ButtonsLocators.UPPER_ORDER_BUTTON, ButtonsLocators.LOWER_ORDER_BUTTON]
+class OrderFormData:
+    ORDER_BUTTONS = [ButtonsLocators.UPPER_ORDER_BUTTON, ButtonsLocators.LOWER_ORDER_BUTTON]
     FIRST_NAME = ["Meetra", "Kissa"]
     LAST_NAME = ["Skywalkers", "Terve"]
     ADDRESS = ["The Royal Promenade Theed", "Level 1313 Uscru District"]

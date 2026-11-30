@@ -5,6 +5,8 @@ from locators.order_page_locators import OrderPageLocators, ButtonsLocators
 from pages.base_page import BasePage
 from locators.switching_page_locators import SwitchingPageLocators
 from locators.main_page_locators import MainPageLocators
+from selenium.webdriver.support.wait import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
 
 
 class SwitchingPage(BasePage):
@@ -23,7 +25,7 @@ class SwitchingPage(BasePage):
 
     def load_shuttle_window(self):
         with allure.step(f"Loading the home page"):
-            self.wait_for_element_visible(MainPageLocators.SHUTTLE_LOGO)
+            self.wait_for_element_visible(MainPageLocators.HOME_TITLE)
 
     def click_the_holonet_logo(self):
         with allure.step(f"Clicking the 'HoloNet' logo"):
@@ -32,6 +34,10 @@ class SwitchingPage(BasePage):
     def switch_to_new_window(self):
         with allure.step(f"Switching to new window"):
             main_window = self.driver.current_window_handle
+            WebDriverWait(self.driver, 10).until(
+                EC.number_of_windows_to_be(2),
+                message="The new tab did not open after 10 seconds."
+            )
             all_windows = self.driver.window_handles
 
             for window in all_windows:
