@@ -80,4 +80,3 @@ class TestAutopilotLogin:
         assert login_response.status_code == 200, "Expected status code 200 for successful login"
         assert 'id' in login_response.json(), "Response should contain autopilot ID"
         assert isinstance(login_response.json()['id'], int), "'id' should be a number"
-

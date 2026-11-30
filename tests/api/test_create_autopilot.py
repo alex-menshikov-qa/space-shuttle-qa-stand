@@ -95,4 +95,3 @@ class TestCreateAutopilot:
         response = requests.delete(f"{config}/api/v1/autopilot/0", timeout=10)
         assert response.status_code == 404, "Expected status code 404 for a nonexistent autopilot"
         assert response.json()["message"] == "There is no autopilot with such id"
-
