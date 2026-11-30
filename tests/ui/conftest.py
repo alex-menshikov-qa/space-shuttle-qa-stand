@@ -81,5 +81,3 @@ def pytest_runtest_makereport(item, call):
                 )
             except Exception:
                 pass  # the browser may be gone already; the test has failed anyway
-
-
