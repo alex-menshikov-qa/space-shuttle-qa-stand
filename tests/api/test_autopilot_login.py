@@ -9,16 +9,17 @@ pytestmark = pytest.mark.api
 @allure.suite("Autopilot Login Tests")
 class TestAutopilotLogin:
 
-    @allure.title("Test login autopilot successfully")
-    def test_login_autopilot_successfully(self, setup_and_teardown, login_autopilot):
+    @allure.title("Login with the password sent as a number fails")
+    def test_login_with_numeric_password(self, setup_and_teardown, login_autopilot):
         payload, response = setup_and_teardown
         login_payload = {
             "login": payload['login'],
-            "password": payload['password']
+            "password": int(payload['password'])
         }
 
         login_response = login_autopilot(login_payload)
-        assert login_response.status_code == 200, "Expected status code 200 for successful login"
+        assert login_response.status_code == 400, "Expected status code 400 for a non-string password"
+        assert login_response.json()['message'] == "Insufficient data to log in"
 
     @allure.title("Test login without login")
     def test_login_without_login(self, generate_user_data, login_autopilot):
@@ -78,3 +79,5 @@ class TestAutopilotLogin:
         login_response = login_autopilot(login_payload)
         assert login_response.status_code == 200, "Expected status code 200 for successful login"
         assert 'id' in login_response.json(), "Response should contain autopilot ID"
+        assert isinstance(login_response.json()['id'], int), "'id' should be a number"
+

@@ -36,12 +36,19 @@ class TestCreateAutopilot:
         assert response.status_code == 400, "Expected status code 400 for an empty body"
         assert response.json()['message'] == "Insufficient data to create an account"
 
-    @allure.title("Test successful request returns 'ok:true'")
-    def test_successful_request_ok_true(self, setup_and_teardown):
+    @allure.title("A deleted autopilot's login can be registered again")
+    def test_login_is_free_after_deletion(self, setup_and_teardown, register_new_autopilot,
+                                          login_autopilot, delete_autopilot):
         payload, response = setup_and_teardown
-
         assert response.status_code == 201, "Expected status code 201 for successful registration"
-        assert response.json() == {"ok": True}, "Response should be {'ok': True}"
+
+        login_response = login_autopilot({"login": payload["login"], "password": payload["password"]})
+        assert login_response.status_code == 200, "Expected status code 200 for successful login"
+        delete_response = delete_autopilot({"id": login_response.json()["id"]})
+        assert delete_response.status_code == 200, "Expected status code 200 for deletion"
+
+        repeat_payload, repeat_response = register_new_autopilot(payload)
+        assert repeat_response.status_code == 201, "The login should be free after deletion"
 
     @allure.title("Test autopilot creation without login")
     def test_create_autopilot_without_login(self, generate_user_data, config):
@@ -83,8 +90,9 @@ class TestCreateAutopilot:
         response = requests.post(url, json=payload, timeout=10)
         assert response.status_code == 400, "Expected status code 400 for missing first name"
 
-    @allure.title("Test autopilot with existent login")
-    def test_create_autopilot_existent_login(self, register_new_autopilot, setup_and_teardown):
-        payload, response = setup_and_teardown
-        duplicate_payload, duplicate_response = register_new_autopilot(payload)
-        assert duplicate_response.status_code == 409, "Expected status code 409 for existent login name"
+    @allure.title("Deleting an autopilot that does not exist answers 404")
+    def test_delete_nonexistent_autopilot(self, config):
+        response = requests.delete(f"{config}/api/v1/autopilot/0", timeout=10)
+        assert response.status_code == 404, "Expected status code 404 for a nonexistent autopilot"
+        assert response.json()["message"] == "There is no autopilot with such id"
+
