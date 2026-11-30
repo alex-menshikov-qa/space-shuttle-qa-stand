@@ -26,15 +26,11 @@ class SigningLocators:
 
 
 class ShipyardPageLocators:
-    HULLS_TAB = By.CSS_SELECTOR, "[data-testid='shipyard-tab-hulls']"  # "Hulls" tab
     ENGINES_TAB = By.CSS_SELECTOR, "[data-testid='shipyard-tab-engines']"  # "Engines" tab
     MODULES_TAB = By.CSS_SELECTOR, "[data-testid='shipyard-tab-modules']"  # "Modules" tab
     HULLS_SELECTED = By.CSS_SELECTOR, "[data-testid='shipyard-tab-hulls'][data-active='true']"  # active "Hulls" tab
     ENGINES_SELECTED = By.CSS_SELECTOR, "[data-testid='shipyard-tab-engines'][data-active='true']"  # active "Engines" tab
     MODULES_SELECTED = By.CSS_SELECTOR, "[data-testid='shipyard-tab-modules'][data-active='true']"  # active "Modules" tab
-    HULLS_SECTION = By.CSS_SELECTOR, "[data-testid='shipyard-section-hulls-title']"  # "Hulls" section heading
-    ENGINES_SECTION = By.CSS_SELECTOR, "[data-testid='shipyard-section-engines-title']"  # "Engines" section heading
-    MODULES_SECTION = By.CSS_SELECTOR, "[data-testid='shipyard-section-modules-title']"  # "Modules" section heading
     SHIPYARD_PAGE = By.CSS_SELECTOR, "[data-testid='shipyard-title']"  # "Build your shuttle" page title
     CATALOG = By.CSS_SELECTOR, "[data-testid='shipyard-catalog']"  # scrolling catalog
     HULLS_BLOCK = By.CSS_SELECTOR, "[data-testid='shipyard-section-hulls']"  # "Hulls" section
