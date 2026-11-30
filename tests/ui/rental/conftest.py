@@ -42,3 +42,13 @@ def order_page(driver):
 @pytest.fixture
 def switching_page(driver):
     return SwitchingPage(driver)
+
+
+@pytest.fixture
+def created_orders():
+    tracks = []
+
+    yield tracks
+
+    for track in tracks:
+        requests.put(f"{Links.URL}/api/v1/orders/cancel", json={"track": track}, timeout=10)

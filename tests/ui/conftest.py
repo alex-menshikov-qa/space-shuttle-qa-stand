@@ -83,12 +83,3 @@ def pytest_runtest_makereport(item, call):
                 pass  # the browser may be gone already; the test has failed anyway
 
 
-@pytest.fixture
-def created_orders():
-    tracks = []
-
-    yield tracks
-
-    for track in tracks:
-        requests.put(f"{Links.URL}/api/v1/orders/cancel", json={"track": track}, timeout=10)
-
