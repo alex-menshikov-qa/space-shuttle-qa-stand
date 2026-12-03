@@ -2,12 +2,16 @@
 
 [![CI](https://github.com/alex-menshikov-qa/space-shuttle-qa-stand/actions/workflows/ci.yml/badge.svg)](https://github.com/alex-menshikov-qa/space-shuttle-qa-stand/actions/workflows/ci.yml)
 [![Allure report](https://img.shields.io/badge/Allure-report-blue)](https://alex-menshikov-qa.github.io/space-shuttle-qa-stand/)
+[![Portfolio site](https://img.shields.io/badge/portfolio-site-7b2ff2)](https://alex-menshikov-qa.github.io/)
 
 **A portfolio test stand, not a production service.** It is a small web app with a JSON API and a
 PostgreSQL database, built to be tested: my automation suites in `tests/` (pytest, Selenium,
 Requests, Allure) run against it in CI instead of third-party training stands. It has stable
 locators, a documented contract, a seeded test user, and 48 switchable
 [known defects](docs/defects.md#known-defects) for manual and automated testing; 41 of them reproduce 78 of my bug reports.
+
+The stand is part of my QA portfolio: **[alex-menshikov-qa.github.io](https://alex-menshikov-qa.github.io/)** has the test
+documentation behind it and the bug reports it reproduces.
 
 The story: **Space Shuttle Inc** rents shuttles on Coruscant. A shuttle flies to the customer by
 itself, steered by its autopilot, a droid employee who takes orders through the API. At the Shipyard
