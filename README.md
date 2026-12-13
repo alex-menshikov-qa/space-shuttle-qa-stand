@@ -8,7 +8,7 @@
 PostgreSQL database, built to be tested: my automation suites in `tests/` (pytest, Selenium,
 Requests, Allure) run against it in CI instead of third-party training stands. It has stable
 locators, a documented contract, a seeded test user, and 48 switchable
-[known defects](docs/defects.md#known-defects) for manual and automated testing; 41 of them reproduce 78 of my bug reports.
+[known defects](docs/defects.md#known-defects) for manual and automated testing; 41 of them reproduce 78 of the 98 bug reports from my manual-testing portfolio.
 
 The stand is part of my QA portfolio: **[alex-menshikov-qa.github.io](https://alex-menshikov-qa.github.io/)** has the test
 documentation behind it and the bug reports it reproduces.
@@ -29,7 +29,7 @@ The stand is my design and Claude Code's implementation.
 expected, and the manual test documentation I wrote in 2023 for Space Shuttle Inc, a fictional
 product I built my QA portfolio around (a mind map of the order form, UI and API checklists, a
 field-validation table, and [the bug reports SSI-3…SSI-102](docs/bug-reports/)). 41 of the 48 seeded defects reproduce
-78 of those bug reports; I had found them by hand in the training applications the
+78 of those 98 bug reports; I had found them by hand in the training applications the
 documentation grew out of.
 
 **What Claude Code did.** It wrote the application, the database schema and migrations, the Docker
@@ -39,7 +39,7 @@ Claude. The plans it worked from, with the decisions made along the way, are in
 
 **What I did.** I made the product decisions: the storyline, what the stand keeps from the 2023
 documentation, and which bugs become seeded defects. Every stage was reviewed before merge (the
-stage report, an independent AI review of the diff, and checks on the running stand), and I merged
+stage report, a separate AI review of the diff, and checks on the running stand), and I merged
 each pull request myself. Two bugs I later found on the stand as a user are in the backlog as new
 bug reports.
 
