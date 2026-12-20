@@ -43,7 +43,7 @@ stage report, a separate AI review of the diff, and checks on the running stand)
 each pull request myself. Two bugs I later found on the stand as a user are in the backlog as new
 bug reports.
 
-**What is only mine.** Everything in `tests/`. I moved the suites here from my earlier repos myself,
+**What is only mine.** The test suites in `tests/`. I moved the suites here from my earlier repos myself,
 with Claude as a reviewer; Claude Code does not write tests in this repository.
 
 ## Quick start
@@ -167,14 +167,17 @@ suites use `http://localhost:8000`. To test another stand, change `BASE_URL`.
 
 **If the stand is not reachable**, every suite is skipped with a reason instead of failing: each of
 the three suites has a session-scoped autouse fixture, `stand_is_up`, that calls `GET /health`
-once before its first test.
+once before its first test. In CI a run in which every test is skipped fails (see [CI](#ci)).
 
 On Windows, if `app` exits with `exec app/entrypoint.sh: no such file or directory`, the clone
-predates `.gitattributes` and the script has CRLF line endings. Restore it and rebuild:
+predates `.gitattributes` and the script has CRLF line endings. Pull the latest `main`, then
+restore only this file from the repository (this replaces your copy of `entrypoint.sh`; other files
+are not touched) and rebuild:
 
 ```powershell
-git rm --cached app/entrypoint.sh
-git reset --hard
+git pull
+Remove-Item app/entrypoint.sh
+git checkout -- app/entrypoint.sh
 docker compose up -d --build --wait
 ```
 
@@ -192,8 +195,9 @@ drivers, downloading a driver on first use if needed, so there is nothing to ins
 `test_login_without_password` (`BUG_LOGIN_NO_PASSWORD_504`), and
 `test_create_autopilot_without_first_name` and `test_create_autopilot_with_empty_body`
 (both `BUG_MISSING_NAME_409`). Each is marked `xfail` only
-when its flag is on in the tests' environment (read from the same `.env` as the stand, so restart
-the stand after changing it), with `strict=True` and `raises=AssertionError`: only a failed assertion
+when its flag is on in the tests' environment (read from the same `.env` as the stand, so recreate
+the stand after changing it: `docker compose up -d --force-recreate --no-deps --wait app`;
+a plain `restart` keeps the old environment), with `strict=True` and `raises=AssertionError`: only a failed assertion
 counts as the expected failure, and a pass with the flag on fails the test. With no `BUG_*` flags
 every test must pass.
 
@@ -212,8 +216,8 @@ not the password.
 3. Python 3.12 + `tests/requirements.txt`
 4. Prints the versions of Chrome, ChromeDriver, Firefox and geckodriver on the runner
    (the runner image ships all four; the step fails if one is missing)
-5. `pytest`. Exit code 5 ("no tests collected") is reported as a notice and treated as success;
-   any other failure fails the job
+5. `pytest`. Any failure fails the job, and so does a run in which no test ran (nothing collected,
+   or every test skipped because the stand went down after the health check)
 6. Allure report (pinned Allure CLI) uploaded as the `allure-report` artifact; its Environment
    widget shows the Python, browser and driver versions, the runner OS, `TEST_HOOKS` and the commit
 7. On `main` only (pushes and manual runs, never pull requests): the same report is published to
@@ -222,8 +226,8 @@ not the password.
 
 **The latest report from `main`:** https://alex-menshikov-qa.github.io/space-shuttle-qa-stand/
 
-- It is published when tests fail too; a run that produced no test results at all (the stand
-  did not start) leaves the previous report in place.
+- It is published when tests fail too; a run in which no test ran (the stand did not start or
+  went down) leaves the previous report in place.
 - Trend and history: before generating, CI copies `history/` from the published report into
   `allure-results`, so each report continues the previous one. The first published run has no trend.
 - Pages must be set to deploy from Actions: **Settings → Pages → Build and deployment → Source:

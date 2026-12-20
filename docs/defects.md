@@ -16,7 +16,8 @@ result** is what happens with the flag on. 78 of the 98 reports are seeded; the 
 listed under [Not seeded](#not-seeded).
 
 Each defect is off by default and is switched on with `BUG_<NAME>=1` in `.env`
-(registry: `app/defects.py`). A misspelled `BUG_*` name or a value other than
+(registry: `app/defects.py`), then the app container is recreated so it reads the new `.env`:
+`docker compose up -d --force-recreate --no-deps --wait app` (a plain `restart` keeps the old values). A misspelled `BUG_*` name or a value other than
 `1/true/yes/on` or `0/false/no/off` stops the stand from starting, so a typo can never
 silently switch a defect off.
 
