@@ -81,7 +81,7 @@ def login_autopilot(config):
 @pytest.fixture
 def setup_and_teardown(register_new_autopilot, login_autopilot, delete_autopilot):
     payload, response = register_new_autopilot()
-
+    assert response.status_code == 201, f"Registration failed: {response.status_code} {response.text}"
     yield payload, response
 
     login_response = login_autopilot({"login": payload["login"], "password": payload["password"]})
