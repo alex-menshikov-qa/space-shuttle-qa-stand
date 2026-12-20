@@ -14,6 +14,16 @@ def defect_enabled(name):
     return os.getenv(f"BUG_{name}", "").strip().lower() in ("1", "true", "yes", "on")
 
 
+class SeededDefect(Exception):
+    """The response is exactly what a switched-on seeded defect answers."""
+
+
+def check_seeded_defect(name, response, status, message):
+    """Raise SeededDefect if the defect is on and the response is its known answer."""
+    if defect_enabled(name) and response.status_code == status and message in response.text:
+        raise SeededDefect(f"BUG_{name}: {status} {message}")
+
+
 class OrderData:
     @staticmethod
     def get_order_data():

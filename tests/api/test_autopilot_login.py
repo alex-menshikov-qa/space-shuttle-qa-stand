@@ -1,6 +1,6 @@
 import pytest
 import allure
-from api_data import defect_enabled
+from api_data import defect_enabled, SeededDefect, check_seeded_defect
 
 
 pytestmark = pytest.mark.api
@@ -33,7 +33,7 @@ class TestAutopilotLogin:
     @pytest.mark.xfail(
         defect_enabled("LOGIN_NO_PASSWORD_504"),
         reason="Seeded defect BUG_LOGIN_NO_PASSWORD_504: login without password returns 504 instead of 400",
-        raises=AssertionError,
+        raises=SeededDefect,
         strict=True,
     )
     @allure.title("Test login without password")
@@ -42,6 +42,7 @@ class TestAutopilotLogin:
             "login": generate_user_data['login']
         }
         response = login_autopilot(payload)
+        check_seeded_defect("LOGIN_NO_PASSWORD_504", response, 504, "Service unavailable")
         assert response.status_code == 400, "Expected status code 400 for missing password"
         assert response.json()['message'] == "Insufficient data to log in"
 

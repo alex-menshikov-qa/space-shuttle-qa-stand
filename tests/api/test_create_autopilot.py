@@ -1,7 +1,7 @@
 import pytest
 import allure
 import requests
-from api_data import defect_enabled
+from api_data import defect_enabled, SeededDefect, check_seeded_defect
 
 
 pytestmark = pytest.mark.api
@@ -26,13 +26,14 @@ class TestCreateAutopilot:
     @pytest.mark.xfail(
         defect_enabled("MISSING_NAME_409"),
         reason="Seeded defect BUG_MISSING_NAME_409: a request without firstName returns 409 instead of 400",
-        raises=AssertionError,
+        raises=SeededDefect,
         strict=True,
     )
     @allure.title("Test autopilot creation with an empty body")
     def test_create_autopilot_with_empty_body(self, config):
         url = f"{config}/api/v1/autopilot"
         response = requests.post(url, json={}, timeout=10)
+        check_seeded_defect("MISSING_NAME_409", response, 409, "This login is already in use")
         assert response.status_code == 400, "Expected status code 400 for an empty body"
         assert response.json()['message'] == "Insufficient data to create an account"
 
@@ -76,7 +77,7 @@ class TestCreateAutopilot:
     @pytest.mark.xfail(
         defect_enabled("MISSING_NAME_409"),
         reason="Seeded defect BUG_MISSING_NAME_409: registration without firstName returns 409 instead of 400",
-        raises=AssertionError,
+        raises=SeededDefect,
         strict=True,
     )
     @allure.title("Test autopilot creation without first name")
@@ -88,6 +89,7 @@ class TestCreateAutopilot:
         }
 
         response = requests.post(url, json=payload, timeout=10)
+        check_seeded_defect("MISSING_NAME_409", response, 409, "This login is already in use")
         assert response.status_code == 400, "Expected status code 400 for missing first name"
 
     @allure.title("Deleting an autopilot that does not exist answers 404")
