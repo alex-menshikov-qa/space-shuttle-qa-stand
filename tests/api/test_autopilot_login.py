@@ -68,6 +68,7 @@ class TestAutopilotLogin:
         }
         response = login_autopilot(payload)
         assert response.status_code == 404, "Expected status code 404 for nonexistent user"
+        assert response.json()['message'] == "Account not found"
 
     @allure.title("Test successful login returns id")
     def test_successful_login_returns_id(self, setup_and_teardown, login_autopilot):

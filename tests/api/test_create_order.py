@@ -30,6 +30,12 @@ class TestCreateOrder:
         with allure.step(f"Verifying response status code is {expected_status}"):
             assert response.status_code == expected_status, f"Expected status {expected_status}, got {response.status_code}"
 
+        with allure.step("Checking that the order keeps the chosen color"):
+            track = response.json()["track"]
+            order_response = requests.get(f"{config}/api/v1/orders/track", params={"t": track}, timeout=10)
+            assert order_response.status_code == 200, f"Expected status 200, got {order_response.status_code}"
+            assert order_response.json()["order"]["color"] == color, "The order should keep the chosen color"
+
     @allure.title("Test order creation and check 'track' field in response")
     def test_create_order_and_check_track_field(self, config, created_orders):
         url = f"{config}/api/v1/orders"

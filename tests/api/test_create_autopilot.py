@@ -73,6 +73,7 @@ class TestCreateAutopilot:
 
         response = requests.post(url, json=payload, timeout=10)
         assert response.status_code == 400, "Expected status code 400 for missing password"
+        assert response.json()['message'] == "Insufficient data to create an account"
 
     @pytest.mark.xfail(
         defect_enabled("MISSING_NAME_409"),
@@ -91,6 +92,7 @@ class TestCreateAutopilot:
         response = requests.post(url, json=payload, timeout=10)
         check_seeded_defect("MISSING_NAME_409", response, 409, "This login is already in use")
         assert response.status_code == 400, "Expected status code 400 for missing first name"
+        assert response.json()['message'] == "Insufficient data to create an account"
 
     @allure.title("Deleting an autopilot that does not exist answers 404")
     def test_delete_nonexistent_autopilot(self, config):
